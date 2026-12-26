@@ -1,0 +1,10 @@
+# Render Blueprint: one free Web Service, no databases, no secrets, no paid add-ons.
+services:
+  - type: web
+    name: secplus-lab
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
