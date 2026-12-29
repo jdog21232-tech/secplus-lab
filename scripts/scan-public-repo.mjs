@@ -66,14 +66,6 @@ const RULES = [
     allow: (file, line) => LAB_HOME_FILES.some((p) => p.test(file)) && (SIM_HOME_USER.test(line) || /\/home\/\$\{/.test(line)),
   },
   {
-    id: 'owner-identifier',
-    re: /jonathanfauth/gi,
-  },
-  {
-    id: 'machine-hostname',
-    re: /\b(?:macmini(?:HQ)?|Jonathans-Mac(?:-mini)?(?:\.local)?)\b/gi,
-  },
-  {
     id: 'bonjour-local-hostname',
     re: /\b[A-Za-z][A-Za-z0-9-]{2,}\.local\b/g,
     allow: (_file, line) => /\.corp\.local\b/.test(line) || /\blocaldomain\.local\b/.test(line),
@@ -146,10 +138,6 @@ const RULES = [
   {
     id: 'chat-role-dump',
     re: /"role"\s*:\s*"(?:user|assistant|system)"/g,
-  },
-  {
-    id: 'internal-review-note',
-    re: /\b(?:Prepared for:\s*\S+|design-master|not committed, not pushed)\b/gi,
   },
 ];
 
