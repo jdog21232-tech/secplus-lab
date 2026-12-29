@@ -12,7 +12,8 @@
     "start": "node server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "scan": "node scripts/scan-public-repo.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",

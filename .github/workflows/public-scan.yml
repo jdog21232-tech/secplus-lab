@@ -1,0 +1,31 @@
+name: Public repo checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  scan:
+    name: Scan for private content
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Scan tracked files
+        run: node scripts/scan-public-repo.mjs
+
+  test:
+    name: Typecheck, test, and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

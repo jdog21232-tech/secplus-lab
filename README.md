@@ -32,6 +32,7 @@ Labs:
 Honest limits:
 
 - The terminal is a teaching simulation, not a real shell. It never touches a real system or network.
+- Simulated lab files include fake private-key headers and placeholder hashes so learners can practise finding sensitive material. Those values are not real credentials.
 - The 100 to 900 "scaled score" is a straight-line estimate from percent correct with 750 as the pass mark. CompTIA does not publish its real scoring method.
 - Questions are original practice items written for this project, not real exam questions.
 
@@ -54,6 +55,7 @@ Vite prints the local address (normally http://localhost:5173).
 | `npm run dev` | Development server with hot reload |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | Vitest unit tests for the engines and the content |
+| `npm run scan` | Scan the tree for private paths, secrets, and internal notes |
 | `npm run build` | Production build into `dist/` |
 | `npm start` | Express server that serves `dist/` (run the build first) |
 
@@ -71,6 +73,8 @@ Then open http://localhost:3000. The health check is at http://localhost:3000/he
 server.js               Express static server: security headers, /healthz, SPA fallback
 render.yaml             Render blueprint (free web service)
 index.html              Vite entry
+scripts/
+  scan-public-repo.mjs  Public-repo hygiene scan used by CI
 src/
   main.tsx, App.tsx     Entry, routes and layout
   types.ts              Shared content types
@@ -94,41 +98,34 @@ Adding content is a data change only: append to the arrays in `src/data/`. `npm 
 
 ## Deploy on Render (free tier)
 
-Render reads `render.yaml`, so there is nothing to configure by hand. No environment variables, secrets or paid add-ons are used.
+This repository includes `render.yaml`, so a Render Blueprint can create the web service with no extra configuration. No environment variables, secrets or paid add-ons are used.
 
-1. Put the project on GitHub (commands below).
-2. Sign in at https://dashboard.render.com and choose **New +** then **Blueprint**.
-3. Connect your GitHub account if asked and pick the repository.
-4. Render shows one service, `secplus-lab`, on the **Free** plan. Click **Apply**.
-5. Wait for the first build (`npm install && npm run build`) and start (`npm start`). The service is live when the health check on `/healthz` passes.
-6. Open the `https://<name>.onrender.com` address Render shows.
+1. Sign in at https://dashboard.render.com and choose **New +** then **Blueprint**.
+2. Connect the GitHub account that owns this repository and pick the repository.
+3. Render shows one service, `secplus-lab`, on the **Free** plan. Click **Apply**.
+4. Wait for the first build (`npm install && npm run build`) and start (`npm start`). The service is live when the health check on `/healthz` passes.
+5. Open the `https://<name>.onrender.com` address Render shows.
 
 Things to know about the free plan: the service sleeps after a period without traffic, so the first visit afterwards takes a little while to wake it. Check Render's pricing page for the current limits.
 
 Alternative without a server: create a **Static Site** on Render with build command `npm install && npm run build` and publish directory `dist`. The app uses hash routes (`/#/labs`), so no rewrite rules are needed.
 
-### Git commands
-
-Create an empty repository on GitHub first (no README), then from the project folder:
+### Clone and run
 
 ```bash
-git init -b main
+git clone https://github.com/jdog21232-tech/secplus-lab.git
 ```
 
 ```bash
-git add -A
+cd secplus-lab
 ```
 
 ```bash
-git commit -m "SecPlus Lab: SY0-701 hands-on study platform"
+npm install
 ```
 
 ```bash
-git remote add origin https://github.com/YOUR-USERNAME/secplus-lab.git
-```
-
-```bash
-git push -u origin main
+npm run dev
 ```
 
 ## Data and privacy
@@ -137,10 +134,19 @@ git push -u origin main
 - **Backup and restore** in the app downloads that document and imports it again. Imports are validated field by field and nothing is replaced until you confirm.
 - The server sets a Content-Security-Policy that only allows the app's own scripts. No analytics, fonts or other third-party requests are made.
 
+## Public repository checks
+
+Pushes and pull requests run `scripts/scan-public-repo.mjs`. The scan fails on local machine paths, internal hostnames, personal contact details, credential material, chat transcripts, and internal notes. Simulated lab content is allowlisted only in the files that implement the teaching scenarios.
+
+## Authorship
+
+The code and study content in this repository were written with AI using Claude Code (Anthropic) on December 26, 2026. A few later wording edits were made to the practice questions.
+
 ## Credits
 
 - Stack: React 18, TypeScript, Vite 5, Tailwind CSS 3, React Router 6, Express 4, Vitest 2 (all MIT).
 - Icons: [lucide-react](https://lucide.dev) (ISC).
 - UI: hand-built Tailwind components. Colours: `#0B0F14` and `#111827` base, `#10B981` accent. System fonts only.
-- Design process: the local `design-master` skill was consulted (tokens first, mobile-first, anti-slop pass); no component library was copied in.
-- "Need a refresher?" links point to Professor Messer's free SY0-701 course index. This project is not affiliated with Professor Messer or CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc.
+- "Need a refresher?" links point to Professor Messer's free SY0-701 course index. This project is not affiliated with Professor Messer or CompTIA. CompTIA and Security+ are trademarks of CompTIA.
+
+Reviewed by Grok, December 28, 2026
