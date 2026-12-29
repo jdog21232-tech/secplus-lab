@@ -138,6 +138,10 @@ npm run dev
 
 Pushes and pull requests run `scripts/scan-public-repo.mjs`. The scan fails on local machine paths, internal hostnames, personal contact details, credential material, chat transcripts, and internal notes. Simulated lab content is allowlisted only in the files that implement the teaching scenarios.
 
+## Authorship
+
+The code and study content in this repository were written with AI using Claude Code (Anthropic) on December 26, 2026. A few later wording edits were made to the practice questions.
+
 ## Credits
 
 - Stack: React 18, TypeScript, Vite 5, Tailwind CSS 3, React Router 6, Express 4, Vitest 2 (all MIT).
